@@ -17,8 +17,7 @@ import { ApiService } from '../api.service';
           <button class="primary" [disabled]="api.busy()" (click)="submit('login', un.value, pw.value)">Log in</button>
           <button [disabled]="api.busy()" (click)="submit('register', un.value, pw.value)">Register</button>
         </div>
-        <!-- <button [disabled]="api.busy()" (click)="submit('guest', '', '')">Play as guest</button>
-        <button class="link" (click)="skip()">Continue without saving</button> -->
+      
       </div>
       <p class="muted">Games you play while logged in are saved, move by move, to improve the computer opponent.</p>
       @if (api.error()) { <p class="error">{{ api.error() }}</p> }
