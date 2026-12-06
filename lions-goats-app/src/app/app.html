@@ -1,0 +1,15 @@
+<header class="topbar">
+  <a class="brand" routerLink="/home">🦁 Lions &amp; Goats 🐐</a>
+  <nav>
+    @if (api.user(); as u) {
+      @if (u.isAdmin) { <a class="small-link" routerLink="/admin">⚙ Admin</a> }
+      <span class="who">👤 {{ u.userName }}{{ u.isGuest ? ' (guest)' : '' }}</span>
+      <button class="small" (click)="logout()">Log out</button>
+    } @else {
+      <a class="small-link" routerLink="/login">Log in</a>
+    }
+    <a class="help" routerLink="/rules" title="Rules &amp; help" aria-label="Rules and help">?</a>
+  </nav>
+</header>
+<main><router-outlet /></main>
+<app-confirm />

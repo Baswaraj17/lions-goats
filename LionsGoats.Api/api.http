@@ -1,0 +1,36 @@
+### Health
+GET http://localhost:5080/api/health
+
+### Register (copy the token from the response into the @token line below)
+POST http://localhost:5080/api/auth/register
+Content-Type: application/json
+
+{ "userName": "baswaraj", "password": "secret123" }
+
+### Login
+POST http://localhost:5080/api/auth/login
+Content-Type: application/json
+
+{ "userName": "baswaraj", "password": "secret123" }
+
+### Guest
+POST http://localhost:5080/api/auth/guest
+
+@token = PASTE_TOKEN_HERE
+
+### Save a finished game
+POST http://localhost:5080/api/games
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "side": "lion", "difficulty": "hard", "winner": "lion", "captured": 12, "plies": 96 }
+
+### My history
+GET http://localhost:5080/api/me/history
+Authorization: Bearer {{token}}
+
+### Leaderboard
+GET http://localhost:5080/api/leaderboard
+
+### Stats
+GET http://localhost:5080/api/stats

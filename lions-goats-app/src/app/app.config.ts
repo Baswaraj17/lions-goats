@@ -1,0 +1,14 @@
+import { provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter, withHashLocation } from '@angular/router';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    // hash URLs (#/play) keep refresh working on static hosts such as GitHub Pages
+    provideRouter(routes, withHashLocation()),
+    provideHttpClient(),
+  ],
+};

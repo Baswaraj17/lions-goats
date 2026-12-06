@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #1b1b1f; color: #e8e8ec; font-family: system-ui, sans-serif; }
+a { color: #4ad6ff; }
+h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: 1px; color: #ffd34d; text-align: center; }
+h2 { margin: 14px 0 6px; font-size: 17px; color: #ffd34d; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px;
+  background: #26262c; border-bottom: 1px solid #3a3a42; }
+.topbar nav { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.brand { color: #ffd34d; font-weight: 700; text-decoration: none; font-size: 17px; }
+.who { color: #c7c7cf; }
+.small-link { text-decoration: none; }
+.help { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%;
+  border: 2px solid #4ad6ff; color: #4ad6ff; font-weight: 700; text-decoration: none; }
+.help:hover { background: #4ad6ff; color: #0e1b21; }
+main { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; }
+
+.panel { width: 100%; max-width: 480px; background: #26262c; border: 1px solid #3a3a42; border-radius: 14px;
+  padding: 16px 20px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.panel.narrow { max-width: 420px; }
+.panel.wide { max-width: 980px; }
+.muted { color: #9d9da6; font-size: 13px; margin: 6px 0; }
+.error { color: #ff7675; font-size: 13px; margin: 6px 0; }
+.modeline { margin: 0 0 8px; }
+
+.status-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge { font-weight: 600; font-size: 14px; padding: 5px 14px; border-radius: 999px; }
+.badge.lion { background: #ffd34d; color: #2a2200; }
+.badge.goat { background: #7ddc83; color: #0e2a10; }
+.counters { display: flex; gap: 16px; font-size: 13px; color: #c7c7cf; }
+.counters b { color: #fff; }
+.message { margin: 10px 0 0; font-size: 13px; color: #c7c7cf; min-height: 18px; }
+.message.win { font-size: 17px; color: #ffd34d; font-weight: 700; }
+
+.form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; align-items: stretch; }
+.row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.choices { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+input { background: #1b1b1f; color: #e8e8ec; border: 1px solid #3a3a42; border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 14px; }
+
+button, .btn { background: transparent; border: 1px solid #4ad6ff; color: #4ad6ff; font: inherit; font-size: 14px; font-weight: 600;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+button:hover, .btn:hover, .primary { background: #4ad6ff; color: #0e1b21; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button:disabled:hover { background: transparent; color: #4ad6ff; }
+.big { font-size: 17px; padding: 12px 18px; }
+.choice { flex: 1; min-width: 110px; }
+.choice.on { background: #ffd34d; border-color: #ffd34d; color: #2a2200; }
+button.link { border: none; color: #9d9da6; font-weight: 400; text-decoration: underline; }
+button.link:hover { background: transparent; color: #e8e8ec; }
+button.small { padding: 4px 10px; font-size: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+th, td { padding: 4px 6px; border-bottom: 1px solid #3a3a42; text-align: left; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-top: 12px; }
+.card { background: #36363f; border-radius: 10px; padding: 12px 16px; }
+.card h2 { margin-top: 0; }
+.card ul { margin: 0; padding-left: 18px; }
+.card li { margin: 6px 0; line-height: 1.45; font-size: 14px; }
+.footer { margin-top: 18px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+.badge.over { background: #4a4a55; color: #e8e8ec; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+.dialog { width: 100%; max-width: 360px; background: #26262c; border: 1px solid #3a3a42; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.dialog h2 { margin-top: 0; }
+.dialog p { color: #c7c7cf; font-size: 14px; margin: 8px 0 4px; }
+.dialog button { min-width: 90px; }
+button.primary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.scroll { overflow-x: auto; margin-top: 10px; text-align: left; }
+.scroll table { min-width: 640px; }
