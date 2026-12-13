@@ -153,9 +153,9 @@ app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapPost("/api/auth/register", async (Credentials c, AppDb db, HttpContext http) =>
 {
-    var name = (c.UserName ?? "").Trim();
-    if (name.Length is < 3 or > 20 || !name.All(ch => char.IsAsciiLetterOrDigit(ch) || ch == '_'))
-        return Results.BadRequest(new { error = "Username must be 3-20 letters, digits or underscores." });
+       var name = (c.UserName ?? "").Trim();
+    if (name.Length is < 1 or > 20)
+        return Results.BadRequest(new { error = "Username must be 1-20 characters." });
     if ((c.Password ?? "").Length < 6)
         return Results.BadRequest(new { error = "Password must be at least 6 characters." });
 

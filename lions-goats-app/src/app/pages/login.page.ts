@@ -19,7 +19,7 @@ import { ApiService } from '../api.service';
         </div>
       
       </div>
-      <p class="muted">Games you play while logged in are saved, move by move, to improve the computer opponent.</p>
+     
       @if (api.error()) { <p class="error">{{ api.error() }}</p> }
       @if (api.offline()) { <p class="muted">Server offline: you can still play, but results won't be saved.</p> }
     </section>
